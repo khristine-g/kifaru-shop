@@ -11,6 +11,11 @@ const inter = Inter({ subsets: ["latin"] });
 export const metadata: Metadata = {
   title: "Kifaru Coffee & Co.",
   description: "Curated coffee and artisan goods shipped from East Africa.",
+  icons: {
+    icon: "/images/kifaruicon.png",
+    shortcut: "/images/kifaruicon.png",
+    apple: "/images/kifaruicon.png",
+  },
 };
 
 export default function RootLayout({
