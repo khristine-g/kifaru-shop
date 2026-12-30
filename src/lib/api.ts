@@ -29,17 +29,21 @@ export const api = {
     return apiFetch<Product>(`/products/${slug}`);
   },
 
-  async createOrder(payload: {
-    items: { id: string; quantity: number }[];
+ async createOrder(payload: {
+    items: { id: string; quantity: number; name?: string; price?: number; image?: any }[];
     email: string;
     shipping: Record<string, string>;
-  }): Promise<{ id: string }> {
+  }): Promise<{ id: string; checkoutUrl?: string }> {
     if (!API_BASE) {
-      // Simulated checkout delay for local mock testing
+      // Local fallback testing data block
       await new Promise((r) => setTimeout(r, 600));
-      return { id: `mock_${Date.now()}` };
+      return { 
+        id: `mock_${Date.now()}`,
+        checkoutUrl: "https://checkout.stripe.dev/preview" 
+      };
     }
-    return apiFetch<{ id: string }>("/orders", { 
+    
+    return apiFetch<{ id: string; checkoutUrl?: string }>("/orders", { 
       method: "POST", 
       body: JSON.stringify(payload) 
     });

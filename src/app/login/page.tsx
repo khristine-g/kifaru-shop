@@ -1,15 +1,19 @@
+
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation"; // Upgraded from TanStack Router
+import Image from "next/image";
+import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { useState } from "react";
 import { ArrowRight, Loader2 } from "lucide-react";
 import { useAuth } from "@/lib/auth";
+import beadworkImg from "@/assets/product-soapstone.jpg";
 
 export default function LoginPage() {
   const login = useAuth((s) => s.login);
-  const router = useRouter(); // Upgraded from TanStack useNavigate()
+  const router = useRouter();
+
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
@@ -19,9 +23,9 @@ export default function LoginPage() {
     e.preventDefault();
     setError(null);
     setLoading(true);
+
     try {
       const u = await login(email, password);
-      // Next.js standard string location pushes
       router.push(u.role === "admin" ? "/admin" : "/");
     } catch {
       setError("Invalid credentials");
@@ -32,24 +36,47 @@ export default function LoginPage() {
 
   return (
     <section className="min-h-[80vh] grid lg:grid-cols-2">
-      {/* Visual Accent Panel */}
-      <div className="hidden lg:block relative overflow-hidden bg-foreground">
-        <div className="absolute inset-0 gradient-mesh opacity-30" />
+
+      {/* Visual Image Panel */}
+      <div className="hidden lg:block relative overflow-hidden bg-foreground order-1">
+        <Image
+          src={beadworkImg}
+          alt="Kenyan handcrafted Maasai beadwork"
+          fill
+          priority
+          sizes="50vw"
+          className="object-cover"
+        />
+
+        {/* Dark overlays */}
+        <div className="absolute inset-0 bg-black/55" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/10" />
+
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
-          className="relative h-full flex flex-col justify-end p-12 text-background"
+          className="relative z-10 h-full flex flex-col justify-end p-12 text-white"
         >
-          <p className="text-xs uppercase tracking-[0.3em] text-background/60 mb-6">— Welcome back</p>
+          <p className="text-xs uppercase tracking-[0.3em] text-white/70 mb-6">
+            — Welcome back
+          </p>
+
           <h2 className="font-serif-display text-6xl leading-[0.95]">
-            Sip the <em>highlands.</em><br />Wear the <em>land.</em>
+            Sip the <em>highlands.</em>
+            <br />
+            Wear the <em>land.</em>
           </h2>
+
+          <p className="mt-6 text-sm text-white/70 max-w-sm leading-relaxed">
+            A celebration of Kenyan craftsmanship, culture, and the beauty
+            of things made with meaning.
+          </p>
         </motion.div>
       </div>
 
-      {/* Form Context Entry Panel */}
-      <div className="flex items-center justify-center px-6 py-16">
+      {/* Login Form Panel */}
+      <div className="flex items-center justify-center px-6 py-16 order-2">
         <motion.form
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -58,16 +85,40 @@ export default function LoginPage() {
           className="w-full max-w-md space-y-6"
         >
           <div>
-            <p className="text-xs uppercase tracking-[0.25em] text-muted-foreground mb-3">— Sign in</p>
-            <h1 className="font-serif-display text-5xl text-foreground">Welcome back.</h1>
+            <p className="text-xs uppercase tracking-[0.25em] text-muted-foreground mb-3">
+              — Sign in
+            </p>
+
+            <h1 className="font-serif-display text-5xl text-foreground">
+              Welcome back.
+            </h1>
+
+            <p className="mt-3 text-sm text-muted-foreground">
+              Sign in to continue exploring Kifaru.
+            </p>
           </div>
 
           <div className="space-y-4">
-            <Field label="Email" type="email" value={email} onChange={setEmail} required />
-            <Field label="Password" type="password" value={password} onChange={setPassword} required />
+            <Field
+              label="Email"
+              type="email"
+              value={email}
+              onChange={setEmail}
+              required
+            />
+
+            <Field
+              label="Password"
+              type="password"
+              value={password}
+              onChange={setPassword}
+              required
+            />
           </div>
 
-          {error && <p className="text-sm text-destructive">{error}</p>}
+          {error && (
+            <p className="text-sm text-destructive">{error}</p>
+          )}
 
           <motion.button
             whileHover={{ scale: 1.02 }}
@@ -76,15 +127,26 @@ export default function LoginPage() {
             disabled={loading}
             className="btn-shine w-full inline-flex items-center justify-center gap-3 py-4 bg-foreground text-background rounded-full font-medium disabled:opacity-60"
           >
-            {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <>Sign in <ArrowRight className="w-4 h-4" /></>}
+            {loading ? (
+              <Loader2 className="w-4 h-4 animate-spin" />
+            ) : (
+              <>
+                Sign in
+                <ArrowRight className="w-4 h-4" />
+              </>
+            )}
           </motion.button>
 
           <p className="text-sm text-muted-foreground text-center">
             New here?{" "}
-            <Link href="/signup" className="link-underline text-foreground font-medium">
+            <Link
+              href="/signup"
+              className="link-underline text-foreground font-medium"
+            >
               Create an account
             </Link>
           </p>
+
           <p className="text-xs text-muted-foreground text-center">
             Tip: use any email with "admin" in it to access the admin panel.
           </p>
@@ -95,11 +157,24 @@ export default function LoginPage() {
 }
 
 function Field({
-  label, type = "text", value, onChange, required,
-}: { label: string; type?: string; value: string; onChange: (v: string) => void; required?: boolean }) {
+  label,
+  type = "text",
+  value,
+  onChange,
+  required,
+}: {
+  label: string;
+  type?: string;
+  value: string;
+  onChange: (v: string) => void;
+  required?: boolean;
+}) {
   return (
     <label className="block">
-      <span className="text-xs uppercase tracking-widest text-muted-foreground">{label}</span>
+      <span className="text-xs uppercase tracking-widest text-muted-foreground">
+        {label}
+      </span>
+
       <input
         type={type}
         value={value}

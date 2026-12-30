@@ -1,13 +1,14 @@
+//components/productcard.tsx
 "use client";
 
 import Image from "next/image";
 import Link from "next/link";
 import type { Product } from "@/lib/products";
-import { useCart } from "@/context/CartContext"; 
+import { useCart } from "@/lib/cart";
 import { ArrowUpRight } from "lucide-react";
 
 export function ProductCard({ product }: { product: Product }) {
-  const { addToCart } = useCart();
+ const add = useCart((s) => s.add);
 
   return (
     <div className="group relative flex flex-col">
@@ -34,7 +35,7 @@ export function ProductCard({ product }: { product: Product }) {
           onClick={(e) => {
             e.preventDefault(); 
             e.stopPropagation(); 
-            addToCart(product);
+              add(product);
           }}
           aria-label={`Add ${product.name} to cart`}
           className="absolute bottom-4 right-4 w-12 h-12 rounded-full bg-background text-foreground flex items-center justify-center translate-y-3 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-spring hover:bg-foreground hover:text-background z-10"
